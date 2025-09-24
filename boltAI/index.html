@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Aprenda Vocabulário</title>
+    <meta name="description" content="Aplicação para criar e estudar flashcards de vocabulário">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cabeçalho principal -->
+    <header class="header">
+        <h1>📚 Flashcards</h1>
+        <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema claro/escuro">
+            🌙
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- Seção de cadastro de flashcards -->
+        <section class="form-section" aria-labelledby="form-title">
+            <h2 id="form-title">Adicionar Novo Flashcard</h2>
+            
+            <!-- Mensagens de feedback -->
+            <div id="feedback" class="feedback" role="alert" aria-live="polite"></div>
+            
+            <form id="flashcardForm" class="flashcard-form">
+                <div class="form-group">
+                    <label for="word">Palavra *</label>
+                    <input 
+                        type="text" 
+                        id="word" 
+                        name="word" 
+                        required 
+                        aria-describedby="word-help"
+                        placeholder="Ex: beautiful"
+                    >
+                    <small id="word-help">Digite a palavra em inglês</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="meaning">Significado *</label>
+                    <input 
+                        type="text" 
+                        id="meaning" 
+                        name="meaning" 
+                        required 
+                        aria-describedby="meaning-help"
+                        placeholder="Ex: bonito, belo"
+                    >
+                    <small id="meaning-help">Tradução ou definição da palavra</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="example">Exemplo de uso *</label>
+                    <textarea 
+                        id="example" 
+                        name="example" 
+                        required 
+                        aria-describedby="example-help"
+                        placeholder="Ex: She is a beautiful woman."
+                        rows="3"
+                    ></textarea>
+                    <small id="example-help">Frase demonstrando o uso da palavra</small>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">Adicionar Flashcard</span>
+                    <span class="btn-loader" aria-hidden="true"></span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Seção de visualização dos flashcards -->
+        <section class="cards-section" aria-labelledby="cards-title">
+            <h2 id="cards-title">Meus Flashcards</h2>
+            
+            <!-- Loader principal -->
+            <div id="mainLoader" class="main-loader" aria-label="Carregando flashcards...">
+                <div class="spinner"></div>
+                <p>Carregando flashcards...</p>
+            </div>
+            
+            <!-- Mensagem quando não há cards -->
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>📝 Nenhum flashcard cadastrado ainda.</p>
+                <p>Adicione seu primeiro flashcard usando o formulário acima!</p>
+            </div>
+            
+            <!-- Container dos flashcards -->
+            <div id="cardsContainer" class="cards-container" style="display: none;">
+                <!-- Indicador de posição -->
+                <div class="cards-counter">
+                    <span id="cardCounter" aria-live="polite">Card 1 de 1</span>
+                </div>
+                
+                <!-- Flashcard atual -->
+                <div class="flashcard-wrapper">
+                    <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Clique para virar o cartão">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-type">Palavra</div>
+                                <div id="cardWord" class="card-content"></div>
+                                <div class="flip-hint">Clique para ver o significado</div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-type">Significado & Exemplo</div>
+                                <div id="cardMeaning" class="card-meaning"></div>
+                                <div id="cardExample" class="card-example"></div>
+                                <div class="flip-hint">Clique para ver a palavra</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controles de navegação -->
+                <div class="navigation-controls">
+                    <button id="prevCard" class="btn btn-secondary" aria-label="Flashcard anterior">
+                        ← Anterior
+                    </button>
+                    <button id="nextCard" class="btn btn-secondary" aria-label="Próximo flashcard">
+                        Próximo →
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Indicador de status da API -->
+    <div id="apiStatus" class="api-status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flashcards - Cadastro e Visualização</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Flashcards — Vocabulário</h1>
+    <div class="top-actions">
+      <button id="themeToggle" aria-pressed="false" title="Alternar tema">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left: Card view -->
+    <section class="viewer" aria-label="Visualizador de flashcards">
+      <div id="loader" class="loader" role="status" aria-live="polite">Carregando...</div>
+
+      <div id="cardInfo" class="card-info" hidden>
+        <div class="meta">
+          <span id="cardIndex" aria-live="polite">Card 0 de 0</span>
+          <span id="cardCreated" class="muted"></span>
+        </div>
+
+        <div id="card" class="flashcard" tabindex="0" role="button" aria-pressed="false" aria-label="Flashcard. Clique para virar">
+          <div class="inner">
+            <div class="face front" id="cardFront" aria-hidden="false">
+              <h2 id="wordText">—</h2>
+            </div>
+            <div class="face back" id="cardBack" aria-hidden="true">
+              <p id="meaningText"></p>
+              <p id="exampleText" class="example"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="prevBtn" aria-label="Anterior">← Anterior</button>
+          <button id="nextBtn" aria-label="Próximo">Próximo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Form -->
+    <aside class="form-area" aria-label="Formulário de cadastro">
+      <form id="addForm" novalidate>
+        <h2>Adicionar novo flashcard</h2>
+
+        <label for="wordInput">Palavra <span aria-hidden="true">*</span></label>
+        <input id="wordInput" name="word" type="text" required autocomplete="off" />
+
+        <label for="meaningInput">Significado <span aria-hidden="true">*</span></label>
+        <textarea id="meaningInput" name="meaning" rows="3" required></textarea>
+
+        <label for="exampleInput">Exemplo (opcional)</label>
+        <textarea id="exampleInput" name="example" rows="2"></textarea>
+
+        <div class="form-actions">
+          <button type="submit">Salvar</button>
+          <button id="clearLocal" type="button" class="secondary">Limpar fallback local</button>
+        </div>
+
+        <div id="formFeedback" role="status" aria-live="polite" class="feedback" hidden></div>
+      </form>
+
+      <section class="notes" aria-hidden="false">
+        <h3>Notas</h3>
+        <ul>
+          <li>API REST: <code>GET /flashcards</code> e <code>POST /flashcards</code> em <code>http://localhost:8000/flashcards</code>.</li>
+          <li>Se a API falhar, os cards são salvos no <code>localStorage</code> como fallback.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small id="statusBar">Pronto.</small>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

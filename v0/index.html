@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Aprenda Vocabulário</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Flashcards</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">
+                🌙
+            </button>
+        </header>
+
+        <main class="main">
+            <!-- Formulário de cadastro -->
+            <section class="form-section">
+                <h2>Cadastrar Nova Palavra</h2>
+                <form id="flashcard-form" class="form">
+                    <div class="form-group">
+                        <label for="word">Palavra *</label>
+                        <input type="text" id="word" name="word" required aria-describedby="word-error">
+                        <span id="word-error" class="error-message" role="alert"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="meaning">Significado *</label>
+                        <input type="text" id="meaning" name="meaning" required aria-describedby="meaning-error">
+                        <span id="meaning-error" class="error-message" role="alert"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="example">Exemplo de uso *</label>
+                        <textarea id="example" name="example" required aria-describedby="example-error"></textarea>
+                        <span id="example-error" class="error-message" role="alert"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-text">Cadastrar</span>
+                        <span class="btn-loader" hidden>Salvando...</span>
+                    </button>
+                </form>
+                
+                <div id="form-feedback" class="feedback" role="alert" aria-live="polite"></div>
+            </section>
+
+            <!-- Visualização dos flashcards -->
+            <section class="cards-section">
+                <div id="loading" class="loading" hidden>
+                    <div class="spinner"></div>
+                    <p>Carregando flashcards...</p>
+                </div>
+
+                <div id="cards-container" class="cards-container" hidden>
+                    <div class="cards-header">
+                        <h2>Seus Flashcards</h2>
+                        <div id="card-counter" class="card-counter"></div>
+                    </div>
+
+                    <div class="card-wrapper">
+                        <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Clique para virar o cartão">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <div class="card-content">
+                                        <h3 id="card-word"></h3>
+                                        <p class="flip-hint">Clique para ver o significado</p>
+                                    </div>
+                                </div>
+                                <div class="card-back">
+                                    <div class="card-content">
+                                        <h3 id="card-meaning"></h3>
+                                        <p id="card-example"></p>
+                                        <p class="flip-hint">Clique para ver a palavra</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation">
+                        <button id="prev-btn" class="btn btn-secondary" aria-label="Cartão anterior">
+                            ← Anterior
+                        </button>
+                        <button id="next-btn" class="btn btn-secondary" aria-label="Próximo cartão">
+                            Próximo →
+                        </button>
+                    </div>
+                </div>
+
+                <div id="empty-state" class="empty-state" hidden>
+                    <h3>Nenhum flashcard encontrado</h3>
+                    <p>Cadastre sua primeira palavra para começar!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
